@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civic Ledger — Smart City Portal · Tamil Nadu</title>
+  <meta name="description" content="Empowering Citizens through AI. Report civic issues in any language — Tamil, Hindi, English. Gemini AI categorises, translates, and prioritises instantly." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans + Inter + Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600&family=Orbitron:wght@600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jakarta : ['"Plus Jakarta Sans"', 'sans-serif'],
+            inter   : ['Inter', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+            mono    : ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ────────────────────────────────────────────────────────
+       BASE
+    ──────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep  : #020817;
+      --bg-main  : #0a1628;
+      --bg-card  : rgba(10, 28, 60, 0.55);
+      --cyan     : #06b6d4;
+      --cyan-glow: rgba(6, 182, 212, 0.35);
+      --amber    : #f59e0b;
+      --amber-glow: rgba(245, 158, 11, 0.3);
+      --border   : rgba(6, 182, 212, 0.18);
+      --text-1   : #f0f9ff;
+      --text-2   : #94a3b8;
+      --text-3   : #475569;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       AURORA BACKGROUND
+    ──────────────────────────────────────────────────────── */
+    .aurora-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+    .aurora-bg::before {
+      content: '';
+      position: absolute;
+      width: 900px; height: 900px;
+      background: radial-gradient(ellipse at center,
+        rgba(6,182,212,0.12) 0%,
+        rgba(14,165,233,0.06) 40%,
+        transparent 70%);
+      top: -300px; left: -300px;
+      animation: aurora-drift 18s ease-in-out infinite alternate;
+      border-radius: 50%;
+    }
+    .aurora-bg::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse at center,
+        rgba(124,58,237,0.10) 0%,
+        rgba(99,102,241,0.05) 40%,
+        transparent 70%);
+      bottom: -200px; right: -200px;
+      animation: aurora-drift 22s ease-in-out infinite alternate-reverse;
+      border-radius: 50%;
+    }
+    @keyframes aurora-drift {
+      0%   { transform: translate(0,0) scale(1); }
+      100% { transform: translate(120px,80px) scale(1.2); }
+    }
+
+    /* Grid overlay */
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       GLASSMORPHISM CARD
+    ──────────────────────────────────────────────────────── */
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(1.6);
+      -webkit-backdrop-filter: blur(20px) saturate(1.6);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow:
+        0 0 0 1px rgba(6,182,212,0.05) inset,
+        0 24px 64px rgba(0,0,0,0.5),
+        0 0 80px rgba(6,182,212,0.04);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       HERO SECTION
+    ──────────────────────────────────────────────────────── */
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.25);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px; font-weight: 600;
+      color: var(--cyan); letter-spacing: 0.04em;
+      animation: slideDown 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    .badge-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e, 0 0 12px rgba(34,197,94,0.5);
+      animation: pulse-dot 1.4s ease infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.4); opacity: 0.7; }
+    }
+
+    .hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      animation: slideUp 0.8s 0.15s cubic-bezier(0.34,1.2,0.64,1) both;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #e0f2fe 0%, #06b6d4 40%, #818cf8 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--text-2); font-weight: 400; line-height: 1.7;
+      animation: slideUp 0.8s 0.25s cubic-bezier(0.34,1.2,0.64,1) both;
+    }
+
+    /* ────────────────────────────────────────────────────────
+       ANIMATIONS — SLIDE UP / DOWN / FADE
+    ──────────────────────────────────────────────────────── */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .anim-slide-up   { animation: slideUp 0.7s cubic-bezier(0.34,1.2,0.64,1) both; }
+    .anim-scale-in   { animation: scaleIn 0.6s cubic-bezier(0.34,1.2,0.64,1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+
+    /* ────────────────────────────────────────────────────────
+       INPUTS
+    ──────────────────────────────────────────────────────── */
+    .neo-input {
+      width: 100%;
+      background: rgba(6,182,212,0.04);
+      border: 1px solid rgba(6,182,212,0.18);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      color: #e0f2fe;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .neo-input::placeholder { color: rgba(148,163,184,0.45); }
+    .neo-input:focus {
+      border-color: var(--cyan);
+      background: rgba(6,182,212,0.08);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12), 0 0 20px rgba(6,182,212,0.1);
+    }
+    .neo-input:hover:not(:focus) {
+      border-color: rgba(6,182,212,0.35);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 12px; font-weight: 600;
+      color: #7dd3fc; letter-spacing: 0.07em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .input-wrapper { position: relative; }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: rgba(6,182,212,0.45); pointer-events: none;
+      display: flex; align-items: center;
+    }
+    .has-icon { padding-left: 42px !important; }
+
+    /* ────────────────────────────────────────────────────────
+       SUBMIT BUTTON — GLOW GRADIENT
+    ──────────────────────────────────────────────────────── */
+    .btn-glow {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #818cf8 100%);
+      color: #020817;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 14px;
+      letter-spacing: 0.04em;
+      border: none; cursor: pointer;
+      border-radius: 14px; padding: 15px 24px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    .btn-glow::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #818cf8 0%, #06b6d4 50%, #0891b2 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .btn-glow::after {
+      content: '';
+      position: absolute; inset: -1px;
+      background: linear-gradient(135deg, #06b6d4, #818cf8, #06b6d4);
+      border-radius: 15px;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      filter: blur(12px);
+    }
+    .btn-glow:hover::before { opacity: 1; }
+    .btn-glow:hover::after  { opacity: 0.9; }
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(6,182,212,0.5), 0 0 60px rgba(129,140,248,0.3);
+      transform: translateY(-2px);
+    }
+    .btn-glow:active { transform: translateY(0); }
+    .btn-glow span { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* ────────────────────────────────────────────────────────
+       LIVE AI PROCESSING INDICATOR
+    ──────────────────────────────────────────────────────── */
+    .pulse-ring {
+      position: relative; display: inline-flex;
+      align-items: center; justify-content: center;
+    }
+    .pulse-ring::before, .pulse-ring::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      animation: ring-expand 2s ease-out infinite;
+    }
+    .pulse-ring::after { animation-delay: 0.8s; }
+    @keyframes ring-expand {
+      0%   { width: 100%; height: 100%; opacity: 0.9; }
+      100% { width: 250%; height: 250%; opacity: 0; }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       RESULT CARD
+    ──────────────────────────────────────────────────────── */
+    .result-glow {
+      animation: result-appear 0.6s cubic-bezier(0.34,1.2,0.64,1) both,
+                 border-glow 3s ease-in-out infinite alternate;
+    }
+    @keyframes result-appear {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes border-glow {
+      0%   { box-shadow: 0 0 15px rgba(6,182,212,0.2), 0 0 30px rgba(6,182,212,0.1); }
+      100% { box-shadow: 0 0 30px rgba(6,182,212,0.5), 0 0 60px rgba(6,182,212,0.2), 0 0 100px rgba(6,182,212,0.08); }
+    }
+
+    /* ────────────────────────────────────────────────────────
+       PRIORITY BADGES
+    ──────────────────────────────────────────────────────── */
+    .badge-high   { background: rgba(239,68,68,0.15);  border: 1px solid #ef4444; color: #fca5a5; }
+    .badge-medium { background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fde68a; }
+    .badge-low    { background: rgba(34,197,94,0.15);  border: 1px solid #22c55e; color: #86efac; }
+
+    /* ────────────────────────────────────────────────────────
+       TICKER TAPE
+    ──────────────────────────────────────────────────────── */
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker-scroll 30s linear infinite;
+    }
+    .ticker-inner:hover { animation-play-state: paused; }
+
+    /* ────────────────────────────────────────────────────────
+       STAT CHIPS
+    ──────────────────────────────────────────────────────── */
+    .stat-chip {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(6,182,212,0.05);
+      border: 1px solid rgba(6,182,212,0.12);
+      border-radius: 12px; padding: 12px 16px;
+      transition: all 0.3s ease;
+    }
+    .stat-chip:hover {
+      background: rgba(6,182,212,0.09);
+      border-color: rgba(6,182,212,0.28);
+      transform: translateY(-2px);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       CATEGORY TAG PILLS
+    ──────────────────────────────────────────────────────── */
+    .cat-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      background: rgba(6,182,212,0.08);
+      border: 1px solid rgba(6,182,212,0.15);
+      color: #7dd3fc;
+      transition: all 0.2s ease; cursor: default;
+    }
+    .cat-pill:hover {
+      background: rgba(6,182,212,0.14);
+      border-color: rgba(6,182,212,0.35);
+      transform: scale(1.05);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       LOADING SHIMMER BUTTON
+    ──────────────────────────────────────────────────────── */
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .btn-loading {
+      background: linear-gradient(90deg,
+        rgba(6,182,212,0.08) 25%,
+        rgba(6,182,212,0.2) 50%,
+        rgba(6,182,212,0.08) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      color: #7dd3fc !important;
+      border: 1px solid rgba(6,182,212,0.2) !important;
+      cursor: wait !important;
+    }
+
+    /* ────────────────────────────────────────────────────────
+      PROGRESS STEPS
+    ──────────────────────────────────────────────────────── */
+    .step-line { height: 2px; border-radius: 1px; transition: width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+    /* ────────────────────────────────────────────────────────
+       DIVIDER
+    ──────────────────────────────────────────────────────── */
+    .neon-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(6,182,212,0.3), transparent);
+    }
+
+    /* ────────────────────────────────────────────────────────
+       SCROLLBAR
+    ──────────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(6,182,212,0.2); border-radius: 3px; }
+
+    /* ────────────────────────────────────────────────────────
+       NAVIGATION
+    ──────────────────────────────────────────────────────── */
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--text-2);
+      transition: color 0.2s ease; cursor: pointer;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: var(--cyan); }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════ UNIVERSAL ACCESSIBILITY PANEL ════════════════ -->
+<div id="a11y-toolbar" style="
+  position: sticky; top: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 6px 16px;
+  background: linear-gradient(90deg, rgba(2,8,23,0.95), rgba(15,23,42,0.95));
+  border-bottom: 1px solid rgba(6,182,212,0.3);
+  font-family: 'Inter', sans-serif; font-size: 12px; color: #94a3b8;
+">
+  <span style="margin-right:6px;">&#9855; Accessibility:</span>
+
+  <!-- Text Size Controls -->
+  <button onclick="changeTextSize(1)" title="Increase Text Size" style="
+    background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3);
+    color: #67e8f9; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    font-weight: 700; font-size: 13px;
+  ">A+</button>
+  <button onclick="changeTextSize(-1)" title="Decrease Text Size" style="
+    background: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.3);
+    color: #67e8f9; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    font-weight: 700; font-size: 13px;
+  ">A&minus;</button>
+
+  <span style="color:rgba(6,182,212,0.3);">|</span>
+
+  <!-- High Contrast Toggle -->
+  <button onclick="toggleContrast()" id="contrast-btn" title="Toggle High Contrast" style="
+    background: rgba(234,179,8,0.15); border: 1px solid rgba(234,179,8,0.3);
+    color: #fbbf24; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    font-size: 12px;
+  ">&#9681; High Contrast</button>
+
+  <span style="color:rgba(6,182,212,0.3);">|</span>
+
+  <!-- Screen Reader Toggle -->
+  <button onclick="toggleScreenReader()" id="sr-btn" title="Toggle Screen Reader Mode" style="
+    background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3);
+    color: #c084fc; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+    font-size: 12px;
+  ">&#128266; Screen Reader</button>
+</div>
+
+<!-- Accessibility Styles -->
+<style>
+  .high-contrast {
+    filter: contrast(1.6) !important;
+    background: #000 !important;
+    color: #ff0 !important;
+  }
+  .high-contrast input, .high-contrast textarea, .high-contrast select {
+    background: #000 !important;
+    color: #ff0 !important;
+    border-color: #ff0 !important;
+  }
+  .high-contrast button {
+    border-color: #ff0 !important;
+  }
+  .sr-active [aria-label], .sr-active label, .sr-active h1, .sr-active h2, .sr-active h3 {
+    outline: 2px dashed #c084fc !important;
+    outline-offset: 2px;
+  }
+</style>
+
+<!-- Accessibility Scripts -->
+<script>
+  let currentFontSize = 100; // percentage
+  let contrastOn = false;
+  let srModeOn = false;
+
+  // ── TEXT-TO-SPEECH FOR SCREEN READER ──
+  function speakText(text) {
+    if (!srModeOn || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel(); // Stop talking current sentence
+    let utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 0.9; // Slightly slower for better comprehension
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Global hover listener to read UI elements aloud
+  document.addEventListener('mouseover', (e) => {
+    if (!srModeOn) return;
+    // Find closest readable element
+    const target = e.target.closest('button, a, h1, h2, h3, label, p, span, th, td');
+    if (target && target.innerText) {
+      // Prevent child elements from causing double-reading
+      e.stopPropagation(); 
+      speakText(target.innerText.trim());
+    }
+  });
+
+  function changeTextSize(direction) {
+    currentFontSize = Math.max(80, Math.min(150, currentFontSize + (direction * 10)));
+    document.documentElement.style.fontSize = currentFontSize + '%';
+  }
+
+  function toggleContrast() {
+    contrastOn = !contrastOn;
+    document.body.classList.toggle('high-contrast', contrastOn);
+    const btn = document.getElementById('contrast-btn');
+    btn.style.background = contrastOn ? 'rgba(234,179,8,0.4)' : 'rgba(234,179,8,0.15)';
+  }
+
+  function toggleScreenReader() {
+    srModeOn = !srModeOn;
+    document.body.classList.toggle('sr-active', srModeOn);
+    const btn = document.getElementById('sr-btn');
+    btn.style.background = srModeOn ? 'rgba(168,85,247,0.4)' : 'rgba(168,85,247,0.15)';
+
+    // Add aria-live region for screen reader announcements
+    if (srModeOn) {
+      if (!document.getElementById('sr-announce')) {
+        const liveRegion = document.createElement('div');
+        liveRegion.id = 'sr-announce';
+        liveRegion.setAttribute('aria-live', 'polite');
+        liveRegion.setAttribute('role', 'status');
+        liveRegion.style.cssText = 'position:absolute;left:-9999px;';
+        document.body.appendChild(liveRegion);
+      }
+      const msg = 'Screen reader mode activated. Hover your cursor over text to hear it read aloud.';
+      document.getElementById('sr-announce').textContent = msg;
+      
+      // Delay slightly so the browser TTS engine has time to wake up triggered by click
+      setTimeout(() => speakText(msg), 150);
+    } else {
+      const el = document.getElementById('sr-announce');
+      if (el) el.textContent = 'Screen reader mode deactivated.';
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+  }
+</script>
+
+<!-- ═══════════════ BACKGROUNDS ════════════════ -->
+<div class="aurora-bg"></div>
+<div class="grid-overlay"></div>
+
+<!-- ═══════════════ NAVBAR ════════════════════ -->
+<nav style="position:relative;z-index:50;"
+     class="sticky top-0 border-b border-cyan-500/20 backdrop-blur-xl bg-[#020817]/90 text-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.4)]">
+        <i data-lucide="globe" class="w-4 h-4 text-white"></i>
+      </div>
+      <div>
+        <span class="font-jakarta font-bold text-sm text-white tracking-tight">Tamil Nadu</span>
+        <span class="font-jakarta font-light text-sm text-cyan-400 ml-1.5">Civic Ledger</span>
+      </div>
+    </div>
+
+    <!-- Nav links -->
+    <div class="flex items-center gap-6">
+      <a href="/" class="text-sm font-semibold hover:text-cyan-400 transition-colors">Report Issue</a>
+      <a href="/track" class="text-sm font-semibold hover:text-cyan-400 transition-colors">Track Complaint</a>
+      <a href="/admin-portal" class="text-sm font-semibold hover:text-cyan-400 transition-colors">Admin Dashboard</a>
+      <a href="/login" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors shadow-[0_0_10px_rgba(6,182,212,0.3)]">Login</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ═══════════════ MAIN ════════════════════════ -->
+<main style="position:relative;z-index:10;" class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- ── HERO ─────────────────────────────────── -->
+  <section class="text-center mb-14 space-y-5">
+
+    <!-- Badge -->
+    <div class="hero-badge mx-auto w-fit">
+      <span class="badge-dot"></span>
+      
+    </div>
+
+    <!-- Title -->
+    <h1 class="hero-title">
+      PROCESSING<br/>
+      <span class="hero-gradient">PLEASE WAIT</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p class="hero-sub max-w-xl mx-auto" style="animation-delay:0.3s;">
+      Report civic issues in any language — Tamil, Hindi, English, or any of 34+
+      languages. Our AI instantly categorises, translates, and escalates with
+      the right priority to the right department.
+    </p>
+
+    <!-- Stat chips row -->
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2 anim-slide-up delay-4">
+      <div class="stat-chip">
+        <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+        <span class="text-xs font-semibold text-slate-300">&lt;2s Response</span>
+      </div>
+      <div class="stat-chip">
+        <i data-lucide="languages" class="w-4 h-4 text-cyan-400"></i>
+        <span class="text-xs font-semibold text-slate-300">34+ Languages</span>
+      </div>
+      <div class="stat-chip">
+        <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400"></i>
+        <span class="text-xs font-semibold text-slate-300"></span>
+      </div>
+      <div class="stat-chip">
+        <i data-lucide="brain-circuit" class="w-4 h-4 text-purple-400"></i>
+        <span class="text-xs font-semibold text-slate-300"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FORM + RESULT LAYOUT ─────────────────── -->
+  <div class="grid lg:grid-cols-11 gap-6 items-start">
+
+    <!-- ━━ LEFT: FORM CARD ━━━━━━━━━━━━━━━━━━━━━ -->
+    <div class="lg:col-span-6 anim-slide-up delay-3">
+      <div class="glass-card p-7 space-y-6">
+
+        <!-- Card header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="font-jakarta font-bold text-lg text-white">Submit a Complaint</h2>
+            <p class="text-xs text-slate-500 mt-1 font-inter">Multilingual · Blockchain-backed · Instant AI triage</p>
+          </div>
+          <!-- Live indicator -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20">
+            <div class="pulse-ring w-2 h-2">
+              <span class="block w-2 h-2 rounded-full bg-green-400" style="box-shadow:0 0 6px #22c55e;"></span>
+            </div>
+            <span class="text-[10px] font-semibold text-green-400 font-jakarta tracking-wider">LIVE AI</span>
+          </div>
+        </div>
+
+        <div class="neon-divider"></div>
+
+        <!-- Form fields -->
+        <div class="space-y-5">
+
+          <!-- Name + Email + Location -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-name" class="input-label">
+                <span class="flex items-center gap-1.5"><i data-lucide="user" style="width:11px;height:11px;"></i> Citizen Name</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="f-name" type="text" placeholder="e.g. Ramesh Kumar"
+                       class="neo-input" autocomplete="name" />
+              </div>
+            </div>
+            <div>
+              <label for="f-email" class="input-label">
+                <span class="flex items-center gap-1.5"><i data-lucide="mail" style="width:11px;height:11px;"></i> Email Address</span>
+              </label>
+              <div class="input-wrapper">
+                <input id="f-email" type="email" placeholder="e.g. ramesh@example.com"
+                       class="neo-input" autocomplete="email" required />
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="f-location" class="input-label">
+              <span class="flex items-center gap-1.5"><i data-lucide="map-pin" style="width:11px;height:11px;"></i> Location</span>
+            </label>
+            <div class="flex gap-2">
+              <div class="input-wrapper flex-1">
+                <input id="f-location" type="text" placeholder="e.g. T. Nagar, Chennai"
+                       class="neo-input" />
+              </div>
+              <button type="button" onclick="useMyLocation()" id="geo-btn"
+                class="neo-input flex items-center gap-2 justify-center"
+                style="width:auto;padding:10px 16px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;color:#7dd3fc;border-color:rgba(6,182,212,0.3);">
+                📍 Use GPS
+              </button>
+            </div>
+            <p id="geo-status" class="text-[10px] text-cyan-700 font-inter mt-1" style="display:none;"></p>
+          </div>
+
+          <!-- Complaint Textarea -->
+          <div>
+            <label for="f-complaint" class="input-label">
+              <span class="flex items-center gap-1.5"><i data-lucide="message-square-text" style="width:11px;height:11px;"></i> Tell Us the Issue</span>
+              <span class="ml-auto text-[10px] text-slate-600 normal-case tracking-normal font-normal">Hindi · Tamil · English · any language</span>
+            </label>
+            <textarea id="f-complaint"
+              rows="5"
+              placeholder="Describe your issue… e.g. 'மாட்டு வண்டி சாலையில் குழி உள்ளது.' or 'Sewage is overflowing near the park.'"
+              class="neo-input resize-none leading-relaxed"
+            ></textarea>
+            <div class="flex justify-between mt-1.5 text-[11px] text-slate-600 font-inter px-0.5">
+              <span>Ctrl + Enter to submit</span>
+              <span id="char-count">0 / 500</span>
+            </div>
+
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <select id="voice-lang" style="
+                background: rgba(168,85,247,0.12);
+                border: 1px solid rgba(168,85,247,0.3);
+                border-radius: 10px;
+                color: #c084fc;
+                font-family: 'Inter', sans-serif;
+                font-size: 13px;
+                padding: 8px;
+                outline: none;
+                cursor: pointer;
+              ">
+                <option value="ta-IN">Tamil</option>
+                <option value="en-IN">English</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="te-IN">Telugu</option>
+                <option value="ml-IN">Malayalam</option>
+                <option value="kn-IN">Kannada</option>
+              </select>
+
+              <button type="button" id="voice-btn" onclick="toggleVoiceInput()" style="
+                flex: 1;
+                display: flex; align-items: center; justify-content: center; gap: 8px;
+                padding: 8px 16px;
+                background: rgba(168,85,247,0.12);
+                border: 1px solid rgba(168,85,247,0.3);
+                border-radius: 10px;
+                color: #c084fc;
+                font-family: 'Inter', sans-serif;
+                font-size: 13px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+              ">
+                <span id="voice-icon" style="font-size:16px;">&#127908;</span>
+                <span id="voice-label">Speak Your Complaint</span>
+              </button>
+            </div>
+            <p style="text-align:center; margin-top:4px; font-size:10px; color:#64748b; font-family:'Inter',sans-serif;">
+              Select your language from the dropdown, then click the microphone.
+            </p>
+
+            <script>
+              let voiceListening = false;
+              let recognition = null;
+
+              function toggleVoiceInput() {
+                if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                  alert('Voice input is not supported in this browser. Please use Google Chrome or Microsoft Edge.');
+                  return;
+                }
+
+                if (voiceListening && recognition) {
+                  recognition.stop();
+                  return;
+                }
+
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                // Get exactly the language the user selected
+                const langSelect = document.getElementById('voice-lang');
+                recognition.lang = langSelect.value;
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.maxAlternatives = 1;
+
+                const btn      = document.getElementById('voice-btn');
+                const icon     = document.getElementById('voice-icon');
+                const label    = document.getElementById('voice-label');
+                const textarea = document.getElementById('f-complaint');
+
+                // Preserve existing text so we don't overwrite what they already typed/spoke
+                let finalTranscript = textarea.value ? textarea.value + ' ' : '';
+
+                recognition.onstart = () => {
+                  voiceListening = true;
+                  btn.style.background  = 'rgba(239,68,68,0.2)';
+                  btn.style.borderColor = 'rgba(239,68,68,0.5)';
+                  btn.style.boxShadow   = '0 0 20px rgba(239,68,68,0.4)';
+                  icon.textContent  = '\u{1F534}';
+                  
+                  // Read out the selected text name
+                  const langName = langSelect.options[langSelect.selectedIndex].text;
+                  label.textContent = `🎙️ Listening in ${langName}… click to stop`;
+                  label.style.color = '#f87171';
+                };
+
+                recognition.onresult = (event) => {
+                  let interim = '';
+                  for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                      finalTranscript += event.results[i][0].transcript;
+                    } else {
+                      interim += event.results[i][0].transcript;
+                    }
+                  }
+                  textarea.value = finalTranscript + interim;
+                  const cc = document.getElementById('char-count');
+                  if (cc) cc.textContent = textarea.value.length + ' / 500';
+                };
+
+                recognition.onend = () => {
+                  voiceListening = false;
+                  btn.style.background  = 'rgba(168,85,247,0.12)';
+                  btn.style.borderColor = 'rgba(168,85,247,0.3)';
+                  btn.style.boxShadow   = 'none';
+                  icon.innerHTML        = '&#127908;';
+                  label.textContent     = 'Speak Your Complaint';
+                  label.style.color     = '#c084fc';
+                };
+
+                recognition.onerror = (e) => {
+                  console.warn('[VOICE] Error:', e.error);
+                  if (e.error === 'not-allowed' || e.error === 'permission-denied') {
+                    alert('⚠️ Microphone access denied.\n\nTo fix:\n1. Click the 🔒 lock icon in your browser address bar\n2. Set Microphone → Allow\n3. Refresh the page and try again.');
+                  } else if (e.error === 'no-speech') {
+                    label.textContent = 'No speech detected — try again';
+                    label.style.color = '#f59e0b';
+                  } else if (e.error === 'network') {
+                    alert('Voice recognition requires an internet connection.');
+                  }
+                  recognition.stop();
+                };
+
+                recognition.start();
+              }
+            </script>
+          </div>
+
+          <!-- Error Box -->
+          <div id="error-box"
+               class="hidden rounded-xl border border-red-500/30 bg-red-950/30 px-4 py-3 text-sm text-red-400 font-inter flex items-center gap-2.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0"></i>
+            <span id="error-text"></span>
+          </div>
+
+          <!-- Submit Button -->
+          <button id="submit-btn" type="button" onclick="submitComplaint()"
+                  class="btn-glow">
+            <span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Submit 
+            </span>
+          </button>
+        </div>
+
+        <!-- Category pills -->
+        <div>
+          <p class="text-[10px] font-semibold text-slate-600 tracking-widest uppercase mb-3 font-jakarta">Auto-Detected Categories</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="cat-pill">🗑️ Garbage</span>
+            <span class="cat-pill">🛣️ Road</span>
+            <span class="cat-pill">💧 Water</span>
+            <span class="cat-pill">⚡ Electricity</span>
+            <span class="cat-pill">🚰 Sewage</span>
+            <span class="cat-pill">🔊 Noise</span>
+            <span class="cat-pill">🛡️ Public Safety</span>
+            <span class="cat-pill">📋 Other</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━ RIGHT: RESULT PANEL ━━━━━━━━━━━━━━━━ -->
+    <div class="lg:col-span-5 anim-slide-up delay-4">
+
+      <!-- IDLE STATE -->
+      <div id="idle-state" class="glass-card p-8 flex flex-col items-center justify-center text-center space-y-5 min-h-[380px]">
+        <div class="relative w-20 h-20">
+          <!-- Outer ring -->
+          <div class="absolute inset-0 rounded-full border border-cyan-400/20" style="animation: spin 8s linear infinite;"></div>
+          <div class="absolute inset-2 rounded-full border border-indigo-400/15" style="animation: spin 5s linear infinite reverse;"></div>
+          <!-- Icon -->
+          <div class="absolute inset-5 rounded-full bg-cyan-400/8 flex items-center justify-center border border-cyan-400/10">
+            <i data-lucide="cpu" class="w-6 h-6 text-cyan-400/50"></i>
+          </div>
+          <!-- Floating orb -->
+          <div class="absolute inset-0 rounded-full animate-ping opacity-10 bg-cyan-400/20"></div>
+        </div>
+        <div class="space-y-1.5">
+          <p class="font-jakarta font-semibold text-sm text-slate-400">Awaiting Report</p>
+          <p class="text-xs text-slate-600 font-inter leading-relaxed max-w-[220px]">
+        FILL THE FORM
+          </p>
+        </div>
+        <!-- Mini feature list -->
+        <div class="pt-2 space-y-2 w-full max-w-[240px]">
+          <div class="flex items-center gap-2.5 text-left">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 flex-shrink-0 text-cyan-500/50"></i>
+            <span class="text-[11px] text-slate-600 font-inter">Language auto-detection</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-left">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 flex-shrink-0 text-cyan-500/50"></i>
+            <span class="text-[11px] text-slate-600 font-inter">Real-time translation</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-left">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 flex-shrink-0 text-cyan-500/50"></i>
+            <span class="text-[11px] text-slate-600 font-inter">Smart priority assignment</span>
+          </div>
+          <div class="flex items-center gap-2.5 text-left">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 flex-shrink-0 text-cyan-500/50"></i>
+            <span class="text-[11px] text-slate-600 font-inter">Blockchain-logged tracking code</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOADING STATE -->
+      <div id="loading-state" class="hidden glass-card p-8 flex flex-col items-center justify-center text-center space-y-6 min-h-[380px]">
+        <!-- Spinner -->
+        <div class="relative w-14 h-14">
+          <svg class="w-14 h-14 animate-spin" style="animation-duration:1.2s;" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="24" fill="none" stroke="rgba(6,182,212,0.08)" stroke-width="3"/>
+            <circle cx="28" cy="28" r="24" fill="none" stroke="url(#spinner-grad)" stroke-width="3"
+                    stroke-linecap="round" stroke-dasharray="60 90" />
+            <defs>
+              <linearGradient id="spinner-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-cyan-400 animate-pulse"></i>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <p class="font-jakarta font-bold text-sm text-cyan-300"> Processing</p>
+          <p class="text-xs text-slate-500 font-inter">…</p>
+        </div>
+
+        <!-- Processing steps -->
+        <div class="w-full space-y-3 text-left max-w-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] text-green-400 font-inter flex items-center gap-1.5">
+                <i data-lucide="globe-2" class="w-3 h-3"></i> Detecting language
+              </span>
+              <span class="text-[10px] text-green-400 font-mono">✓</span>
+            </div>
+            <div class="h-[3px] bg-slate-800 rounded-full overflow-hidden">
+              <div class="step-line bg-green-400" style="width:100%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] text-cyan-400 font-inter flex items-center gap-1.5">
+                <i data-lucide="repeat-2" class="w-3 h-3"></i> Translating to English
+              </span>
+            </div>
+            <div class="h-[3px] bg-slate-800 rounded-full overflow-hidden">
+              <div id="step-translate" class="step-line bg-cyan-400" style="width:0%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] text-indigo-400 font-inter flex items-center gap-1.5">
+                <i data-lucide="tag" class="w-3 h-3"></i> Categorising & prioritising
+              </span>
+            </div>
+            <div class="h-[3px] bg-slate-800 rounded-full overflow-hidden">
+              <div id="step-category" class="step-line bg-indigo-400" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT STATE -->
+      <div id="result-state"
+           class="hidden glass-card result-glow p-6 space-y-4 min-h-[380px]"
+           style="border-color: rgba(6,182,212,0.35);">
+
+        <!-- Header row -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_8px_#22c55e] animate-pulse"></span>
+              <span class="text-xs font-bold text-green-400 font-jakarta tracking-widest">ANALYSIS COMPLETE</span>
+            </div>
+            <!-- Report Count Badge -->
+            <div id="r-duplicate-badge" class="hidden flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30">
+              <span class="text-[10px] font-bold text-amber-500 font-jakarta">CLUSTERING:</span>
+              <span id="r-report-count" class="text-[10px] font-mono font-bold text-amber-400">x1</span>
+            </div>
+          </div>
+          <button onclick="resetAll()"
+                  class="text-[11px] text-slate-500 hover:text-cyan-400 font-jakarta transition-colors flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> New Report
+          </button>
+        </div>
+
+        <div class="neon-divider"></div>
+
+        <!-- Category + Priority cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-4 text-center border border-cyan-500/10 bg-cyan-950/20">
+            <p class="text-[10px] text-slate-600 font-jakarta tracking-widest uppercase mb-2">Category</p>
+            <div id="r-cat-icon" class="text-3xl mb-1.5">🗂️</div>
+            <p id="r-category" class="font-jakarta font-bold text-sm text-cyan-300">—</p>
+          </div>
+          <div class="rounded-2xl p-4 text-center border border-cyan-500/10 bg-cyan-950/20 flex flex-col items-center justify-center gap-2">
+            <p class="text-[10px] text-slate-600 font-jakarta tracking-widest uppercase">Priority</p>
+            <span id="r-priority-badge" class="font-jakarta text-sm font-bold px-4 py-1.5 rounded-full tracking-wider">—</span>
+          </div>
+        </div>
+
+        <!-- Info grid -->
+        <div class="rounded-xl overflow-hidden border border-cyan-500/10 divide-y divide-cyan-500/08">
+          <div class="flex gap-3 p-3 bg-[#06b6d4]/4">
+            <span class="text-[11px] text-slate-600 font-inter w-24 flex-shrink-0 pt-0.5">Language</span>
+            <span id="r-language" class="text-[11px] text-slate-300 font-inter">—</span>
+          </div>
+          <div class="flex gap-3 p-3">
+            <span class="text-[11px] text-slate-600 font-inter w-24 flex-shrink-0 pt-0.5">Translation</span>
+            <span id="r-translation" class="text-[11px] text-slate-300 font-inter leading-relaxed">—</span>
+          </div>
+          <div class="flex gap-3 p-3 bg-[#06b6d4]/4">
+            <span class="text-[11px] text-slate-600 font-inter w-24 flex-shrink-0 pt-0.5">Summary</span>
+            <span id="r-summary" class="text-[11px] text-slate-300 font-inter leading-relaxed">—</span>
+          </div>
+          <div class="flex gap-3 p-3">
+            <span class="text-[11px] text-slate-600 font-inter w-24 flex-shrink-0 pt-0.5 text-cyan-600">Action</span>
+            <span id="r-action" class="text-[11px] text-cyan-400 font-inter leading-relaxed">—</span>
+          </div>
+        </div>
+
+        <!-- Tracking code -->
+        <div class="rounded-xl p-3 border border-indigo-500/15 bg-indigo-950/20">
+          <p class="text-[10px] text-indigo-500 font-jakarta tracking-widest mb-1.5 flex items-center gap-1.5">
+            <i data-lucide="fingerprint" class="w-3 h-3"></i> TRACKING CODE — Save this to track your complaint
+          </p>
+          <p id="r-hash" class="text-[12px] font-mono text-indigo-300 break-all leading-relaxed font-bold"></p>
+        </div>
+
+        <!-- Track complaint button -->
+        <a id="r-track-btn" href="/track" target="_blank"
+           style="display:none;align-items:center;justify-content:center;gap:8px;padding:12px 20px;background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(129,140,248,0.15));border:1px solid rgba(6,182,212,0.35);border-radius:12px;color:#7dd3fc;font-size:13px;font-weight:700;text-decoration:none;transition:all .3s;"
+           onmouseover="this.style.background='linear-gradient(135deg,rgba(6,182,212,0.25),rgba(129,140,248,0.25))'"
+           onmouseout="this.style.background='linear-gradient(135deg,rgba(6,182,212,0.15),rgba(129,140,248,0.15))'">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          Track This Complaint Live
+        </a>
+
+        <!-- Timestamp -->
+        <p id="r-timestamp" class="text-[10px] text-slate-600 font-inter text-right tracking-wider"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════ LIVE TICKER ════════════════ -->
+<footer style="position:relative;z-index:10;margin-top:48px;">
+  <!-- Ticker -->
+  <div class="border-t border-b border-cyan-500/10 bg-[#020817]/60 backdrop-blur-md py-2.5 overflow-hidden">
+    <div class="flex items-center gap-0">
+      <!-- Label -->
+      <div class="flex-shrink-0 bg-cyan-500/10 border-r border-cyan-500/15 px-4 py-0.5 mr-4">
+        <span class="text-[10px] font-bold text-cyan-500 font-jakarta tracking-widest">LIVE FEED</span>
+      </div>
+      <!-- Ticker -->
+      <div class="ticker-wrap flex-1">
+        <span class="ticker-inner text-[11px] text-slate-500 font-inter">
+          &nbsp;&nbsp;&nbsp;
+          🔴 New report: Sewage overflow in Adyar, Chennai — <span class="text-amber-400">Pending ⏳</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟡 Water leakage on MG Road, Coimbatore — <span class="text-purple-400">In Progress 🔧</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟢 Pothole repair in T. Nagar — <span class="text-green-400">Resolved ✅</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🔴 Open manhole near Anna Nagar, Vellore — <span class="text-amber-400">Pending ⏳</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟡 Street light outage, Fairlands, Salem — <span class="text-purple-400">In Progress 🔧</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟢 Garbage collection resumed, KK Nagar, Madurai — <span class="text-green-400">Resolved ✅</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🔴 Raw sewage on market street, Erode — <span class="text-red-400">Critical 🚨</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟡 Road broken near Srirangam bus stand — <span class="text-purple-400">In Progress 🔧</span>
+          &nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+          🟢 Noise complaint resolved, Palayamkottai — <span class="text-green-400">Resolved ✅</span>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="bg-[#020817] py-3 text-center">
+    <p class="text-[11px] text-slate-700 font-inter tracking-widest">
+      TAMIL NADU CIVIC LEDGER &nbsp;·&nbsp; SMART CITY INITIATIVE 2026 &nbsp;·&nbsp; POWERED BY ANTIGRAVITY AI
+    </p>
+  </div>
+</footer>
+
+<!-- ═══════════════ JAVASCRIPT ════════════════ -->
+<script>
+/* ──────────────────────────────────────────
+   INIT LUCIDE ICONS
+────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => { lucide.createIcons(); });
+
+/* ──────────────────────────────────────────
+   CONSTANTS
+────────────────────────────────────────── */
+const API_BASE = window.location.origin;
+const CAT_ICONS = {
+  Garbage:'🗑️', Road:'🛣️', Water:'💧', Electricity:'⚡',
+  Sewage:'🚰', Noise:'🔊', 'Public Safety':'🛡️', Other:'📋',
+};
+const VALID_PRIORITIES = ['High','Medium','Low'];
+
+/* ──────────────────────────────────────────
+   CHAR COUNTER
+────────────────────────────────────────── */
+const complaintEl = document.getElementById('f-complaint');
+const charCountEl = document.getElementById('char-count');
+complaintEl.addEventListener('input', () => {
+  const n = complaintEl.value.length;
+  charCountEl.textContent = `${n} / 500`;
+  charCountEl.style.color = n > 460 ? '#ef4444' : '';
+});
+
+/* ──────────────────────────────────────────
+   HELPERS
+────────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const show = id => $(id).classList.remove('hidden');
+const hide = id => $(id).classList.add('hidden');
+
+/* -- GPS Geolocation (Auto-detect + Reverse Geocode) -- */
+let userLat = null;
+let userLng = null;
+
+function useMyLocation() {
+  const geoBtn    = $('geo-btn');
+  const geoStatus = $('geo-status');
+  geoStatus.style.display = 'block';
+
+  if (!navigator.geolocation) {
+    geoStatus.textContent = 'Geolocation not supported by your browser.';
+    geoStatus.style.color = '#f87171';
+    return;
+  }
+
+  geoBtn.disabled = true;
+  geoBtn.innerHTML = 'Locating...';
+  geoStatus.textContent = 'Requesting GPS coordinates...';
+  geoStatus.style.color = '#7dd3fc';
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      userLat = pos.coords.latitude;
+      userLng = pos.coords.longitude;
+
+      // Reverse geocode to get area name automatically
+      let areaName = `Chennai (${userLat.toFixed(4)}, ${userLng.toFixed(4)})`;
+      try {
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?lat=${userLat}&lon=${userLng}&format=json&addressdetails=1`,
+          { headers: { 'Accept-Language': 'en' } }
+        );
+        const geoData = await geoRes.json();
+        const addr = geoData.address || {};
+        // Build a clean area name: suburb/neighbourhood + city
+        const parts = [
+          addr.neighbourhood || addr.suburb || addr.village || addr.town || '',
+          addr.city || addr.state_district || 'Chennai'
+        ].filter(Boolean);
+        if (parts.length > 0) areaName = parts.join(', ');
+      } catch (e) {
+        console.warn('[GEO] Reverse geocode failed, using coords:', e);
+      }
+
+      geoBtn.innerHTML = 'Located!';
+      geoBtn.disabled = false;
+      geoStatus.textContent = `GPS: ${userLat.toFixed(5)}, ${userLng.toFixed(5)} | ${areaName}`;
+      geoStatus.style.color = '#22c55e';
+
+      // Auto-fill the location field with the area name
+      $('f-location').value = areaName;
+    },
+    (err) => {
+      geoBtn.innerHTML = 'Use GPS';
+      geoBtn.disabled = false;
+      geoStatus.textContent = `${err.message}. You can type the location manually.`;
+      geoStatus.style.color = '#f87171';
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+// Auto-detect location on page load (silent — no alert if denied)
+function autoDetectLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        userLat = pos.coords.latitude;
+        userLng = pos.coords.longitude;
+        // Try reverse geocode silently
+        try {
+          const geoRes = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?lat=${userLat}&lon=${userLng}&format=json&addressdetails=1`,
+            { headers: { 'Accept-Language': 'en' } }
+          );
+          const geoData = await geoRes.json();
+          const addr = geoData.address || {};
+          const parts = [
+            addr.neighbourhood || addr.suburb || addr.village || '',
+            addr.city || 'Chennai'
+          ].filter(Boolean);
+          if (parts.length > 0 && !$('f-location').value.trim()) {
+            $('f-location').value = parts.join(', ');
+          }
+        } catch (e) { /* silent fail */ }
+        const gs = $('geo-status');
+        if (gs) {
+          gs.style.display = 'block';
+          gs.textContent = `Auto-detected: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}`;
+          gs.style.color = '#22c55e';
+        }
+      },
+      () => { /* silently ignore denial */ },
+      { enableHighAccuracy: true, timeout: 5000 }
+    );
+  }
+}
+
+// Trigger auto-detect when page loads
+window.addEventListener('load', autoDetectLocation);
+
+function generateHash() {
+  const h = '0123456789abcdef';
+  return '0x' + Array.from({length:64}, () => h[Math.floor(Math.random()*16)]).join('');
+}
+
+/* ──────────────────────────────────────────
+   VALIDATE
+────────────────────────────────────────── */
+function validate(name, email, complaint, location) {
+  if (!name.trim())           return 'Please enter your name.';
+  if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email)) return 'Please enter a valid email address.';
+  if (!location.trim())       return 'Please enter your location.';
+  if (!complaint.trim())      return 'Please describe the issue.';
+  if (complaint.trim().length < 10) return 'Issue description must be at least 10 characters.';
+  return null;
+}
+
+/* ──────────────────────────────────────────
+   POPULATE RESULT
+────────────────────────────────────────── */
+function populateResult(data) {
+  const a = data.analysis;
+
+  $('r-cat-icon').textContent = CAT_ICONS[a.category] || '📋';
+  $('r-category').textContent = a.category;
+
+  // Priority badge
+  const badge = $('r-priority-badge');
+  badge.textContent = a.priority.toUpperCase();
+  badge.className   = 'font-jakarta text-sm font-bold px-4 py-1.5 rounded-full tracking-wider ';
+  badge.className  += a.priority === 'High'   ? 'badge-high'
+                    : a.priority === 'Medium' ? 'badge-medium'
+                    :                           'badge-low';
+
+  $('r-language').textContent    = a.detected_language;
+  $('r-translation').textContent = a.translated_text;
+  $('r-summary').textContent     = a.summary;
+  $('r-action').textContent      = a.suggested_action;
+
+  // Report count handling
+  const count = data.complaint.report_count || 1;
+  if (count > 1) {
+    $('r-report-count').textContent = 'x' + count;
+    show('r-duplicate-badge');
+  } else {
+    hide('r-duplicate-badge');
+  }
+
+  // Use REAL tracking code from backend
+  const trackingCode = data.complaint.tracking_code || generateHash().slice(0, 16);
+  $('r-hash').textContent = trackingCode;
+
+  // Show the Track button with the real code
+  const trackBtn = $('r-track-btn');
+  if (trackBtn) {
+    trackBtn.href = `/track?code=${encodeURIComponent(trackingCode)}`;
+    trackBtn.style.display = 'flex';
+  }
+
+  $('r-timestamp').textContent = 'Logged: ' + new Date().toLocaleString('en-IN', {
+    dateStyle:'medium', timeStyle:'short'
+  });
+}
+
+/* ──────────────────────────────────────────
+   RESET
+────────────────────────────────────────── */
+function resetAll() {
+  $('f-name').value      = '';
+  $('f-email').value     = '';
+  complaintEl.value      = '';
+  $('f-location').value  = '';
+  charCountEl.textContent = '0 / 500';
+  hide('result-state');
+  hide('loading-state');
+  hide('error-box');
+  show('idle-state');
+}
+
+/* ──────────────────────────────────────────
+   LOADING BARS
+────────────────────────────────────────── */
+function animateLoadingSteps() {
+  $('step-translate').style.width = '0%';
+  $('step-category').style.width  = '0%';
+  setTimeout(() => { $('step-translate').style.width = '65%'; }, 200);
+  setTimeout(() => { $('step-translate').style.width = '100%'; },700);
+  setTimeout(() => { $('step-category').style.width  = '50%'; }, 600);
+  setTimeout(() => { $('step-category').style.width  = '100%'; },1200);
+}
+
+/* ──────────────────────────────────────────
+   HELPER: Get GPS position as a Promise
+────────────────────────────────────────── */
+function getGPSPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error('Geolocation not supported'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (err) => reject(err),
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+}
+
+/* ──────────────────────────────────────────
+   MAIN SUBMIT
+────────────────────────────────────────── */
+async function submitComplaint() {
+  const name      = $('f-name').value;
+  const email     = $('f-email').value;
+  const location  = $('f-location').value;
+  const complaint = complaintEl.value;
+
+  // Validate
+  const err = validate(name, email, complaint, location);
+  if (err) {
+    $('error-text').textContent = err;
+    show('error-box');
+    lucide.createIcons();
+    return;
+  }
+  hide('error-box');
+
+  const btn = $('submit-btn');
+  btn.disabled  = true;
+
+  // ── Phase 1: Get GPS Coordinates ──────────────────────────────────────────
+  btn.className = 'btn-loading rounded-[14px] py-[15px] px-6 w-full border font-jakarta font-semibold text-sm';
+  btn.innerHTML = `<span style="display:flex;align-items:center;justify-content:center;gap:10px;">
+    <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/>
+      <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+    </svg>
+    📍 Getting your location…
+  </span>`;
+
+  let lat = null, lng = null;
+  try {
+    const gps = await getGPSPosition();
+    lat = gps.lat;
+    lng = gps.lng;
+    // Update the geo status indicator
+    const geoStatus = $('geo-status');
+    if (geoStatus) {
+      geoStatus.style.display = 'block';
+      geoStatus.textContent = `📍 GPS locked: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+      geoStatus.style.color = '#22c55e';
+    }
+  } catch (geoErr) {
+    // GPS failed — we'll fall back to text-based location lookup on the backend
+    console.warn('GPS unavailable, using text location:', geoErr.message);
+    const geoStatus = $('geo-status');
+    if (geoStatus) {
+      geoStatus.style.display = 'block';
+      geoStatus.textContent = `⚠ GPS unavailable — using text location as fallback`;
+      geoStatus.style.color = '#f59e0b';
+    }
+  }
+
+  // ── Phase 2: Send to AI ───────────────────────────────────────────────────
+  btn.innerHTML = `<span style="display:flex;align-items:center;justify-content:center;gap:10px;">
+    <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/>
+      <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+    </svg>
+    🧠 Transmitting to AI…
+  </span>`;
+
+  hide('idle-state');
+  hide('result-state');
+  show('loading-state');
+  animateLoadingSteps();
+
+  try {
+    const payload = {
+      name           : name.trim(),
+      email          : email.trim(),
+      complaint_text : complaint.trim(),
+      location       : location.trim(),
+    };
+    // Attach GPS coordinates if we got them
+    if (lat !== null && lng !== null) {
+      payload.lat = lat;
+      payload.lng = lng;
+    }
+
+    const res  = await fetch(`${API_BASE}/report`, {
+      method : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body   : JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || `Server error ${res.status}`);
+
+    populateResult(data);
+    hide('loading-state');
+    show('result-state');
+    lucide.createIcons();
+
+  } catch (e) {
+    hide('loading-state');
+    show('idle-state');
+    $('error-text').textContent = e.message === 'Failed to fetch'
+      ? `⚠ Cannot reach Flask backend at ${API_BASE} — is it running?`
+      : `⚠ ${e.message}`;
+    show('error-box');
+    lucide.createIcons();
+  } finally {
+    btn.disabled  = false;
+    btn.className = 'btn-glow';
+    btn.innerHTML = `<span><i data-lucide="send" class="w-4 h-4"></i> Submit</span>`;
+    lucide.createIcons();
+  }
+}
+
+/* ──────────────────────────────────────────
+   KEYBOARD SHORTCUT  Ctrl+Enter
+────────────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.ctrlKey) submitComplaint();
+});
+</script>
+</body>
+</html>

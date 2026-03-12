@@ -1,0 +1,23 @@
+# Environment variables (Sensitive)
+env
+env - Copy
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# Database files (Local state)
+database.json
+clusters.json
+database - Copy.json
+
+# Temporary files
+test_ai.py
+list_models.py
+
+# Others
+.DS_Store

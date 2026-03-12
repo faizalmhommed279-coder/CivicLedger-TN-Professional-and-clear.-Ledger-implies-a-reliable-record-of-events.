@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Tamil Nadu Civic Ledger</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            orbitron: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #020817;
+      --bg-card: rgba(10, 28, 60, 0.55);
+      --cyan: #06b6d4;
+      --border: rgba(6, 182, 212, 0.18);
+      --text-1: #f0f9ff;
+      --text-2: #94a3b8;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-1);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Aurora Background */
+    .aurora-bg {
+      position: fixed; inset: 0; z-index: 0;
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+    .aurora-bg::before {
+      content: '';
+      position: absolute;
+      width: 900px; height: 900px;
+      background: radial-gradient(ellipse at center, rgba(6,182,212,0.12) 0%, rgba(14,165,233,0.06) 40%, transparent 70%);
+      top: -300px; left: -300px;
+      animation: aurora-drift 18s ease-in-out infinite alternate;
+      border-radius: 50%;
+    }
+    .aurora-bg::after {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse at center, rgba(124,58,237,0.10) 0%, rgba(99,102,241,0.05) 40%, transparent 70%);
+      bottom: -200px; right: -200px;
+      animation: aurora-drift 22s ease-in-out infinite alternate-reverse;
+      border-radius: 50%;
+    }
+    @keyframes aurora-drift {
+      0% { transform: translate(0,0) scale(1); }
+      100% { transform: translate(120px,80px) scale(1.2); }
+    }
+
+    .grid-overlay {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(6,182,212,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(6,182,212,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px) saturate(1.6);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 80px rgba(6,182,212,0.04);
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 10;
+      padding: 40px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+      background: rgba(6, 182, 212, 0.05);
+    }
+
+    .neo-input {
+      width: 100%;
+      background: rgba(6,182,212,0.04);
+      border: 1px solid rgba(6,182,212,0.18);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      color: #e0f2fe;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    .neo-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.12);
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #818cf8 100%);
+      color: #020817;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 14px;
+      width: 100%;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 0 30px rgba(6,182,212,0.4);
+      transform: translateY(-1px);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="aurora-bg"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="glass-card">
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center shadow-[0_0_16px_rgba(6,182,212,0.4)] mx-auto mb-4">
+        <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+      </div>
+      <h1 class="font-orbitron font-bold text-xl tracking-wider text-cyan-400">CIVIC LEDGER</h1>
+      <p class="text-xs text-slate-500 mt-1 uppercase tracking-[0.2em]">Tamil Nadu Smart City</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex border-b border-cyan-500/10 mb-6">
+      <div id="tab-citizen" class="tab-btn active" onclick="switchTab('citizen')">Citizen Login</div>
+      <div id="tab-admin" class="tab-btn" onclick="switchTab('admin')">Admin Login</div>
+    </div>
+
+    <!-- Citizen Form -->
+    <div id="form-citizen" class="space-y-4">
+       <p class="text-sm text-slate-400 text-center mb-4">Welcome back, Citizen. Please enter your registered mobile number.</p>
+       <div class="space-y-4">
+          <div>
+            <label class="text-[10px] font-bold text-cyan-500 tracking-widest uppercase mb-2 block">Mobile Number</label>
+            <input type="text" placeholder="+91 98765 43210" class="neo-input" id="citizen-phone">
+          </div>
+          <button class="btn-glow mt-2" onclick="loginCitizen()">
+            <span>Enter Portal</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+       </div>
+    </div>
+
+    <!-- Admin Form -->
+    <div id="form-admin" class="hidden space-y-4">
+      <div class="space-y-4">
+        <div>
+          <label class="text-[10px] font-bold text-cyan-500 tracking-widest uppercase mb-2 block">Username</label>
+          <input type="text" placeholder="kishore" class="neo-input" id="admin-user">
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-cyan-500 tracking-widest uppercase mb-2 block">Password</label>
+          <input type="password" placeholder="••••••••" class="neo-input" id="admin-pass">
+        </div>
+        <div id="admin-error" class="error-msg">Invalid credentials. Try again.</div>
+        <button class="btn-glow mt-2" onclick="loginAdmin()">
+          <span>Verify & Login</span>
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-cyan-500/10 text-center">
+       <p class="text-[11px] text-slate-600 uppercase tracking-widest">Secured by Tamil Nadu Govt IT Wing</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      // If already logged in, redirect
+      if (localStorage.getItem('civic_admin_token')) {
+        window.location.href = '/admin-portal';
+      }
+    });
+
+    const API_BASE = window.location.origin;
+
+    function switchTab(type) {
+      const citizenTab = document.getElementById('tab-citizen');
+      const adminTab = document.getElementById('tab-admin');
+      const citizenForm = document.getElementById('form-citizen');
+      const adminForm = document.getElementById('form-admin');
+
+      if (type === 'citizen') {
+        citizenTab.classList.add('active');
+        adminTab.classList.remove('active');
+        citizenForm.classList.remove('hidden');
+        adminForm.classList.add('hidden');
+      } else {
+        adminTab.classList.add('active');
+        citizenTab.classList.remove('active');
+        adminForm.classList.remove('hidden');
+        citizenForm.classList.add('hidden');
+      }
+      document.getElementById('admin-error').style.display = 'none';
+    }
+
+    function loginCitizen() {
+      const phone = document.getElementById('citizen-phone').value.trim();
+      if (!phone) {
+        alert('Please enter your mobile number.');
+        return;
+      }
+      window.location.href = '/';
+    }
+
+    async function loginAdmin() {
+      const username = document.getElementById('admin-user').value.trim();
+      const password = document.getElementById('admin-pass').value;
+      const error    = document.getElementById('admin-error');
+      const btn      = document.querySelector('#form-admin .btn-glow');
+
+      if (!username || !password) {
+        error.textContent = 'Please enter both username and password.';
+        error.style.display = 'block';
+        return;
+      }
+
+      // Show loading state
+      error.style.display = 'none';
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24"><circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"/><path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg> <span>Authenticating…</span>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username, password }),
+        });
+        const data = await res.json();
+
+        if (res.ok && data.status === 'success') {
+          // Store token in localStorage
+          localStorage.setItem('civic_admin_token', data.token);
+          localStorage.setItem('civic_admin_user', data.username);
+
+          // Success animation
+          btn.innerHTML = `<span style="color:#020817;">✅ Authenticated — Redirecting…</span>`;
+          btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+          error.style.display = 'none';
+
+          setTimeout(() => { window.location.href = '/admin-portal'; }, 800);
+        } else {
+          error.textContent = data.message || 'Invalid username or password.';
+          error.style.display = 'block';
+          btn.disabled = false;
+          btn.innerHTML = `<span>Verify & Login</span><i data-lucide="shield-check" class="w-4 h-4"></i>`;
+          lucide.createIcons();
+        }
+      } catch (e) {
+        error.textContent = '⚠ Cannot reach server at ' + API_BASE;
+        error.style.display = 'block';
+        btn.disabled = false;
+        btn.innerHTML = `<span>Verify & Login</span><i data-lucide="shield-check" class="w-4 h-4"></i>`;
+        lucide.createIcons();
+      }
+    }
+
+    // Enter key to submit
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const adminForm = document.getElementById('form-admin');
+        if (!adminForm.classList.contains('hidden')) loginAdmin();
+        else loginCitizen();
+      }
+    });
+  </script>
+</body>
+</html>
